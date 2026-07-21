@@ -18,7 +18,9 @@ const links: NavItem[] = [
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [modalTopic, setModalTopic] = useState<"Programs" | "Membership" | null>(null);
+  const [modalTopic, setModalTopic] = useState<
+    "Programs" | "Membership" | "Login" | null
+  >(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 80);
@@ -31,7 +33,7 @@ export default function Navbar() {
     ? "text-forest-900/80 hover:text-forest-900"
     : "text-white/90 hover:text-white";
 
-  const openModal = (topic: "Programs" | "Membership") => {
+  const openModal = (topic: "Programs" | "Membership" | "Login") => {
     setOpen(false);
     setModalTopic(topic);
   };
@@ -52,7 +54,11 @@ export default function Navbar() {
               transition={{ type: "spring", stiffness: 300, damping: 15 }}
               className="flex h-9 w-9 items-center justify-center rounded-full bg-white/20 text-lime-500 backdrop-blur"
             >
-              <img src={Preventive} alt="Preventive Logo" className="rounded-xl scale-110" />
+              <img
+                src={Preventive}
+                alt="Preventive Logo"
+                className="rounded-xl scale-110"
+              />
             </motion.span>
             <span
               className={`font-display text-lg font-semibold transition-colors ${
@@ -67,7 +73,10 @@ export default function Navbar() {
             {links.map((l) => (
               <li key={l.label} className="relative">
                 {l.type === "anchor" ? (
-                  <a href={l.href} className={`group text-sm font-medium transition-colors ${textTone}`}>
+                  <a
+                    href={l.href}
+                    className={`group text-sm font-medium transition-colors ${textTone}`}
+                  >
                     {l.label}
                     <span className="block h-0.5 max-w-0 bg-lime-500 transition-all duration-300 group-hover:max-w-full" />
                   </a>
@@ -86,6 +95,7 @@ export default function Navbar() {
 
           <div className="hidden md:block">
             <motion.button
+              onClick={() => openModal("Login")}
               whileHover={{ scale: 1.04 }}
               whileTap={{ scale: 0.97 }}
               className="rounded-full bg-lime-500 px-6 py-2.5 text-sm font-semibold text-forest-950 shadow-sm transition-colors hover:bg-lime-600"
@@ -101,8 +111,19 @@ export default function Navbar() {
             onClick={() => setOpen((o) => !o)}
             aria-label="Toggle menu"
           >
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 6h16M4 12h16M4 18h16" />}
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
+              {open ? (
+                <path d="M6 6l12 12M18 6L6 18" />
+              ) : (
+                <path d="M4 6h16M4 12h16M4 18h16" />
+              )}
             </svg>
           </button>
         </nav>
@@ -138,7 +159,10 @@ export default function Navbar() {
                   </li>
                 ))}
                 <li>
-                  <button className="w-full rounded-full bg-lime-500 px-6 py-2.5 text-sm font-semibold text-forest-950">
+                  <button
+                    onClick={() => openModal("Login")}
+                    className="w-full rounded-full bg-lime-500 px-6 py-2.5 text-sm font-semibold text-forest-950"
+                  >
                     Log in
                   </button>
                 </li>

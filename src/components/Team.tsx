@@ -26,13 +26,13 @@ const team = [
   },
   {
     name: "Altair Laurel",
-    role: "Treasurer",
+    role: "Auditor",
     image: Altair,
     position: "object-[50%_20%]",
   },
   {
     name: "Lea B. Bayoy, CNP",
-    role: "Auditor",
+    role: "Treasurer",
     image: Leah,
     position: "object-[50%_10%]",
   },
@@ -53,7 +53,10 @@ export default function Team() {
 
         <StaggerGrid className="mt-14 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {team.map((member, i) => (
-            <StaggerItem key={i} className="flex flex-col items-center text-center">
+            <StaggerItem
+              key={i}
+              className="flex flex-col items-center text-center"
+            >
               <div className="group h-72 w-60 overflow-hidden rounded-2xl border-4 border-white bg-white shadow-xl transition-shadow duration-300 hover:shadow-2xl">
                 <img
                   src={member.image}

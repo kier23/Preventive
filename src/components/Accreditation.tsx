@@ -1,16 +1,16 @@
 import LOCN from "../assets/Logos/LOCN.jpg";
-import PITAHC from "../assets/Logos/PITAHC.png";
+// import PITAHC from "../assets/Logos/PITAHC.png";
 import SEC from "../assets/Logos/SEC.png";
 import { Reveal, StaggerGrid, StaggerItem } from "../motion";
 
 const items = [
-  {
-    eyebrow: "Accreditation",
-    title:
-      "Philippine Institute of Traditional and Alternative Health Care (PITAHC)",
-    body: "Recognized for adherence to national standards in traditional and complementary medicine.",
-    image: PITAHC,
-  },
+  // {
+  //   eyebrow: "Accreditation",
+  //   title:
+  //     "Philippine Institute of Traditional and Alternative Health Care (PITAHC)",
+  //   body: "Recognized for adherence to national standards in traditional and complementary medicine.",
+  //   image: PITAHC,
+  // },
   {
     eyebrow: "Registered Organization",
     title: "Securities and Exchange Commission Registration",
@@ -38,9 +38,9 @@ export default function Accreditation() {
           <div className="mx-auto mt-4 h-1 w-20 rounded-full bg-lime-500" />
         </Reveal>
 
-        <StaggerGrid className="mt-14 grid gap-8 md:grid-cols-3">
+        <StaggerGrid className="mt-14 grid gap-8 md:grid-cols-2 *: justify-center">
           {items.map((it) => (
-            <StaggerItem key={it.title} className="group flex flex-col">
+            <StaggerItem key={it.title} className="group flex w-full flex-col">
               <img
                 src={it.image}
                 alt={`${it.eyebrow} logo`}

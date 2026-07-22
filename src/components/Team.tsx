@@ -25,16 +25,16 @@ const team = [
     position: "object-center",
   },
   {
-    name: "Altair Laurel",
-    role: "Auditor",
-    image: Altair,
-    position: "object-[50%_20%]",
-  },
-  {
     name: "Lea B. Bayoy, CNP",
     role: "Treasurer",
     image: Leah,
     position: "object-[50%_10%]",
+  },
+  {
+    name: "Altair Laurel",
+    role: "Auditor",
+    image: Altair,
+    position: "object-[50%_20%]",
   },
 ];
 
